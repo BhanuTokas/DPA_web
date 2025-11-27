@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DPA: A one-stop metric to measure bias amplification in classification datasets">
+    <meta name="keywords" content="Bias, Fairness, Bias Amplification, Machine Learning">
+    <title>DPA: A one-stop metric to measure bias amplification in classification datasets</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <!-- Bulma CSS Framework -->
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+
+    <!-- Academicons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./static/css/index.css">
+    
+    <!-- JavaScript -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+
+    <!--Flavicon-->
+    <link rel="icon" type="image/png" sizes="32x32" href="./static/images/scale.png">
+    
+</head>
+<body>
+    <!-- Header -->
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container is-max-desktop">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <h1 class="title is-1 publication-title">
+                            DPA: A one-stop metric to measure bias amplification in classification datasets
+                        </h1>
+
+                        <!-- Authors -->
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block">
+                                <a href="https://bhanutokas.github.io/">Bhanu Tokas*</a>,
+                            </span>
+                            <span class="author-block">
+                                <a href="https://scholar.google.com/citations?user=pFYHQx4AAAAJ&hl=en">Rahul Nair*</a>,
+                            </span>
+                            <span class="author-block">
+                                <a href="https://hannah-rae.github.io/">Hannah Kerner</a>
+                            </span>
+                        </div>
+
+                        <!-- Equal Contribution -->
+                        <div class="equal-contrib">
+                            <sup>*</sup>Equal Contribution
+                        </div>
+
+                        <!-- Affiliations -->
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block">School of Computing and Augmented Intelligence, Arizona State University, Tempe, AZ, USA</span>
+                        </div>
+
+                        <br>
+
+                        <!-- Conference -->
+                        <div class="is-size-3 publication-authors">
+                            <b>NeurIPS 2025</b>
+                        </div>
+
+                        <br>
+
+                        <!-- Links -->
+                        <div class="column has-text-centered">
+                            <div class="publication-links">
+                                <!-- arXiv Link -->
+                                <span class="link-block">
+                                    <a href="https://arxiv.org/abs/2412.11060v2"
+                                       class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon"><i class="ai ai-arxiv"></i></span>
+                                        <span>arXiv</span>
+                                    </a>
+                                </span>
+
+                                <!-- GitHub Link -->
+                                <span class="link-block">
+                                    <a href="https://github.com/kerner-lab/Bias-Amplification"
+                                       class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon"><i class="fab fa-github"></i></span>
+                                        <span>Code</span>
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaser Figure -->
+    <section class="hero teaser">
+        <div class="container is-max-desktop">
+            <div class="hero-body">
+                <center>
+                    <img src="./static/images/figure.png" width="100%"
+                         alt="Mars-Bench Tasks: Classification, Segmentation, and Object Detection">
+                </center>
+                <h2 class="subtitle has-text-centered">
+                    Estimating bias amplification using DPA.
+                </h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            Most ML datasets today contain biases. When we train models on these datasets, they often not only learn these biases 
+                            but can worsen them --- a phenomenon known as bias amplification. Several co-occurrence-based metrics have been proposed 
+                            to measure bias amplification in classification datasets. They measure bias amplification between a protected attribute 
+                            (e.g., gender) and a task (e.g., cooking). These metrics also support fine-grained bias analysis by identifying the direction 
+                            in which a model amplifies biases. However, co-occurrence-based metrics have limitations --- some fail to measure bias 
+                            amplification in balanced datasets, while others fail to measure negative bias amplification. To solve these issues, recent 
+                            work proposed a predictability-based metric called leakage amplification (LA). However, LA cannot identify the direction in 
+                            which a model amplifies biases. We propose Directional Predictability Amplification (DPA), a predictability-based metric that 
+                            is (1) directional, (2) works with balanced and unbalanced datasets, and (3) correctly identifies positive and negative bias 
+                            amplification. DPA eliminates the need to evaluate models on multiple metrics to verify these three aspects. DPA also improves 
+                            over prior predictability-based metrics like LA: it is less sensitive to the choice of attacker function (a hyperparameter in 
+                            predictability-based metrics), reports scores within a bounded range, and accounts for dataset bias by measuring relative changes 
+                            in predictability. Our experiments on well-known datasets like COMPAS (a tabular dataset), COCO, and ImSitu (image datasets) show 
+                            that DPA is the most reliable metric to measure bias amplification in classification problems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Datasets -->
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">What is Bias Amplification?</h2>
+                    <img src="./static/images/BA_1.png"
+                         alt="Bias Amplification Overview"
+                         style="width: 100%;">
+                    <h2 class="subtitle has-text-centered" style="max-width: 95%; margin-left: auto; margin-right: auto;">
+                        Bias Amplification: Model "worsens" the existing 60:40 in the training data to 90:10 in the predictions.
+                    </h2>
+                    <img src="./static/images/Roshomon Effect_1.png"
+                         alt="Rashomon Effect Overview"
+                         style="width: 100%;">
+                    <h2 class="subtitle has-text-centered" style="max-width: 95%; margin-left: auto; margin-right: auto;">
+                        For models with similar overall accuracy, different models can amplify bias to different extents (Rashomon Effect). Bias amplification metrics can help identify models that amplify bias the least.
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance -->
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Desirable Properties</h2>
+
+                    <!-- Classification Results -->
+                    <h3 class="title is-4">Directionality</h3>
+                    <div class="performance-image">
+                        <img src="./static/images/Directionality.png"
+                             alt="Directionality"
+                             style="width: 100%;">
+                    </div>
+                    <h2 class="subtitle has-text-centered" margin-left: auto; margin-right: auto;">
+                        Property 1: Directionality - DPA can identify the direction in which a model amplifies bias, unlike prior predictability-based metrics.
+                    </h2>
+                    <br><br>
+
+                    <!-- Segmentation Results -->
+                    <h3 class="title is-4">Sign-Awareness</h3>
+                    <div class="performance-image">
+                        <img src="./static/images/Sign_Aware.png"
+                             alt="Sign-Awareness"
+                             style="width: 100%;">
+                    </div>
+                    <h2 class="subtitle has-text-centered" margin-left: auto; margin-right: auto;">
+                        DPA is sign-aware: it can measure both positive and negative bias amplification, unlike some co-occurrence-based metrics.
+                    </h2>
+                    <br><br>
+
+                    <!-- Object Detection Results -->
+                    <h3 class="title is-4">Balanced Datasets</h3>
+                    <div class="performance-image">
+                        <img src="./static/images/Balanced.png"
+                             alt="Balanced Datasets"
+                             style="width: 75%;">
+                    </div>
+                    <h2 class="subtitle has-text-centered" margin-left: auto; margin-right: auto;">
+                        DPA works correctly even on balanced datasets, unlike some co-occurrence-based metrics.
+                    </h2>
+                    <br><br>
+
+                    <!-- Experiments -->
+                    <h2 class="title is-3">Experimental Results</h2>                    
+                    
+                    <!-- Classification Results -->
+                    <h3 class="title is-4">Directionality Experiment</h3>
+                    <div class="performance-image">
+                        <img src="./static/images/Directionality_Experiment.png"
+                             alt="Directionality_Experiment"
+                             style="width: 100%;">
+                    </div>
+                    <h2 class="subtitle has-text-centered" margin-left: auto; margin-right: auto;">
+                        Among all metrics, only DPA shows an increase in bias for both unbalanced and balanced datasets — DPA is the only reliable metric.
+                    </h2>
+                    <br><br>
+
+                    <!-- Segmentation Results -->
+                    <h3 class="title is-4">Behavior in Controlled Experiment</h3>
+                    <div class="performance-image">
+                        <img src="./static/images/Behavior.png"
+                             alt="Behavior of different metrics in controlled experiment"
+                             style="width: 100%;">
+                    </div>
+                    <h2 class="subtitle has-text-centered" margin-left: auto; margin-right: auto;">
+                        Caption TBA.
+                    </h2>
+                    <br><br>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acknowledgment -->
+    <section class="hero teaser">
+        <div class="container is-max-desktop">
+            <div class="hero-body">
+                <div class="columns is-centered has-text-centered">
+                    <div class="column">
+                        <h2 class="title is-3">Acknowledgment</h2>
+                        <div class="content has-text-centered">
+                            <p>
+                                We acknowledge the Research Computing at Arizona State University for providing HPC resources that have contributed to the results reported in this paper. We also thank Mirali Purohit for her helpful suggestions throughout the development of this work.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section" id="BibTeX">
+        <div class="container is-max-desktop content">
+            <h2 class="title">BibTeX</h2>
+            <pre><code>TBA</code></pre>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="content">
+                        <center>
+                            <p>
+                                Built with <i class="fas fa-heart" style="color: #e74c3c;"></i>
+                                for fairness in machine learning.
+                            </p>
+                        </center>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
